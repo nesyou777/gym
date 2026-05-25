@@ -1,0 +1,2580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hyrox 12-Week Training — Nes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --bg-card: #141414;
+  --bg-elevated: #1c1c1c;
+  --border: #2a2a2a;
+  --border-bright: #3a3a3a;
+  --text: #f5f5f5;
+  --text-dim: #a0a0a0;
+  --text-faint: #606060;
+  --accent: #d4ff00;
+  --accent-dim: #9bbf00;
+  --warning: #ff6b35;
+  --danger: #ef4444;
+  --success: #4ade80;
+  --phase1: #5b8def;
+  --phase2: #8b5cf6;
+  --phase3: #ec4899;
+  --shadow: 0 4px 24px rgba(0,0,0,0.5);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ============ HEADER ============ */
+header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+.title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: clamp(24px, 4vw, 36px);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.title .accent { color: var(--accent); }
+
+.subtitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+}
+
+.streak {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ============ TABS ============ */
+.tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-family: 'Archivo', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 12px 18px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.tab:hover { color: var(--text); }
+
+.tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.tab-content { display: none; animation: fadeIn 0.25s ease; }
+.tab-content.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ CALENDAR ============ */
+.week-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 14px 18px;
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+.week-nav-info { min-width: 0; flex: 1; }
+
+.week-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+}
+
+.week-title {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  margin-top: 2px;
+}
+
+.week-phase {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+  margin-top: 4px;
+  letter-spacing: 0.1em;
+}
+
+.phase-tag-1 { background: rgba(91,141,239,0.15); color: var(--phase1); }
+.phase-tag-2 { background: rgba(139,92,246,0.15); color: var(--phase2); }
+.phase-tag-3 { background: rgba(236,72,153,0.15); color: var(--phase3); }
+.phase-tag-deload { background: rgba(255,200,60,0.15); color: #ffc83c; }
+.phase-tag-race { background: var(--danger); color: white; }
+
+.week-nav-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.btn {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-bright);
+  color: var(--text);
+  font-family: 'Archivo', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.05em;
+}
+
+.btn:hover {
+  background: var(--border-bright);
+  border-color: var(--accent);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-dim);
+}
+
+.week-progress-bar {
+  width: 100%;
+  height: 3px;
+  background: var(--bg-elevated);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.week-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .days-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.day-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.day-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.day-card.today {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.day-card.today::before {
+  content: 'TODAY';
+  position: absolute;
+  top: -8px;
+  left: 12px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.1em;
+}
+
+.day-card.completed {
+  border-color: var(--success);
+  background: rgba(74,222,128,0.05);
+}
+
+.day-card.completed::after {
+  content: '✓';
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  color: var(--success);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.day-card.rest {
+  background: var(--bg-elevated);
+  opacity: 0.6;
+}
+
+.day-card.race {
+  background: linear-gradient(135deg, var(--danger), #c1272d);
+  border-color: var(--danger);
+}
+
+.day-card.hyrox-group {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, rgba(212,255,0,0.05), var(--bg-card));
+}
+
+.day-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+}
+
+.day-card.race .day-name { color: rgba(255,255,255,0.8); }
+
+.day-date {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  margin: 2px 0 6px;
+}
+
+.day-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+
+.day-card.rest .day-tag { color: var(--text-faint); }
+.day-card.race .day-tag { color: white; }
+
+.day-title {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  flex: 1;
+}
+
+.day-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+/* ============ MODAL ============ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+
+.modal-backdrop.active {
+  display: flex;
+  animation: fadeIn 0.2s;
+}
+
+.modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border-bright);
+  border-radius: 8px;
+  max-width: 560px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow);
+}
+
+.modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: var(--bg-card);
+  z-index: 1;
+}
+
+.modal-title {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.modal-close:hover {
+  color: var(--text);
+  background: var(--bg-elevated);
+}
+
+.modal-body { padding: 20px; }
+
+.session-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.meta-pill {
+  background: var(--bg-elevated);
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.session-block {
+  margin-bottom: 16px;
+}
+
+.session-block h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.session-steps {
+  list-style: none;
+  display: grid;
+  gap: 5px;
+}
+
+.session-steps li {
+  background: var(--bg-elevated);
+  padding: 9px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+  display: flex;
+  gap: 10px;
+  line-height: 1.4;
+}
+
+.step-num {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent);
+  font-weight: 700;
+  min-width: 16px;
+  flex-shrink: 0;
+}
+
+.target-box {
+  background: rgba(212,255,0,0.05);
+  border-left: 3px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.completion-form {
+  background: var(--bg-elevated);
+  border-radius: 6px;
+  padding: 16px;
+  margin-top: 16px;
+  border: 1px solid var(--border-bright);
+}
+
+.completion-form h4 {
+  font-family: 'Archivo', sans-serif;
+  font-size: 13px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.form-field { flex: 1; min-width: 120px; }
+
+.form-field label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+
+.form-field input, .form-field textarea, .form-field select {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border-bright);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.form-field input:focus, .form-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 50px;
+}
+
+.rpe-buttons {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.rpe-btn {
+  flex: 1;
+  min-width: 28px;
+  background: var(--bg);
+  border: 1px solid var(--border-bright);
+  color: var(--text);
+  padding: 7px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rpe-btn:hover { border-color: var(--accent); }
+
+.rpe-btn.active {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+.feel-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.feel-btn {
+  background: var(--bg);
+  border: 1px solid var(--border-bright);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.feel-btn:hover { border-color: var(--accent); }
+
+.feel-btn.active {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+.btn-group {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* ============ DASHBOARD ============ */
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.stat-value .unit {
+  font-size: 14px;
+  color: var(--text-dim);
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.stat-meta {
+  font-size: 11px;
+  color: var(--text-faint);
+  margin-top: 4px;
+}
+
+.stat-trend {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.stat-trend.up { color: var(--success); }
+.stat-trend.down { color: var(--warning); }
+.stat-trend.flat { color: var(--text-dim); }
+
+.section {
+  margin-bottom: 28px;
+}
+
+.section-title {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title::before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 16px;
+  background: var(--accent);
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 18px;
+  margin-bottom: 12px;
+}
+
+.weeks-heatmap {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+}
+
+@media (max-width: 600px) {
+  .weeks-heatmap { grid-template-columns: repeat(6, 1fr); }
+}
+
+.week-cell {
+  aspect-ratio: 1;
+  background: var(--bg-elevated);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-dim);
+  cursor: pointer;
+  position: relative;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+}
+
+.week-cell:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.week-cell.partial {
+  background: rgba(212,255,0,0.2);
+  color: var(--accent);
+}
+
+.week-cell.complete {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.week-cell.current {
+  border: 2px solid var(--accent);
+}
+
+.rpe-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 80px;
+  margin-top: 12px;
+}
+
+.rpe-bar {
+  flex: 1;
+  background: var(--bg-elevated);
+  border-radius: 3px 3px 0 0;
+  position: relative;
+  min-height: 2px;
+  transition: height 0.3s ease;
+}
+
+.rpe-bar.has-data {
+  background: linear-gradient(to top, var(--accent-dim), var(--accent));
+}
+
+.recent-sessions {
+  display: grid;
+  gap: 6px;
+}
+
+.recent-session {
+  background: var(--bg-elevated);
+  border-radius: 4px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.recent-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-dim);
+  min-width: 60px;
+}
+
+.recent-title {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recent-rpe {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  background: var(--bg);
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--text-faint);
+  font-size: 13px;
+}
+
+/* ============ TESTS ============ */
+.test-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.test-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.test-name {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 3px;
+}
+
+.test-protocol {
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+.test-weeks {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  background: var(--bg-elevated);
+  padding: 4px 8px;
+  border-radius: 3px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.test-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.test-result-slot {
+  background: var(--bg-elevated);
+  border-radius: 4px;
+  padding: 10px 12px;
+  position: relative;
+}
+
+.test-result-slot.locked {
+  opacity: 0.4;
+}
+
+.test-result-week {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.test-result-value {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  margin-top: 4px;
+}
+
+.test-result-value.empty { color: var(--text-faint); font-size: 14px; }
+
+.test-result-delta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.delta-better { color: var(--success); }
+.delta-worse { color: var(--warning); }
+.delta-same { color: var(--text-dim); }
+
+.test-input-btn {
+  background: var(--bg);
+  border: 1px dashed var(--border-bright);
+  color: var(--text-dim);
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  margin-top: 6px;
+  width: 100%;
+}
+
+.test-input-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ============ PLAN/OVERVIEW ============ */
+.phases-compact {
+  display: grid;
+  gap: 8px;
+}
+
+.phase-row {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 18px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.phase-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.phase-name {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.phase-desc {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+.zones-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.zones-table th {
+  background: var(--bg-elevated);
+  padding: 8px 12px;
+  text-align: left;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+
+.zones-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.rules-list {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.rules-list li {
+  background: var(--bg-elevated);
+  padding: 12px 14px;
+  border-radius: 4px;
+  display: flex;
+  gap: 12px;
+  border-left: 2px solid var(--accent);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.rule-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.day-card.adaptive-day {
+  border-color: #8b5cf6;
+  background: linear-gradient(135deg, rgba(139,92,246,0.05), var(--bg-card));
+}
+
+.day-card.adaptive-day .day-tag { color: #b591ff; }
+
+.day-card.core-day {
+  border-color: #4ade80;
+  background: linear-gradient(135deg, rgba(74,222,128,0.04), var(--bg-card));
+}
+
+.day-card.core-day .day-tag { color: var(--success); }
+
+/* Week Forecast Banner */
+.week-forecast {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.week-forecast.easier {
+  border-left-color: var(--warning);
+  background: linear-gradient(90deg, rgba(255,107,53,0.08), var(--bg-card));
+}
+
+.week-forecast.push {
+  border-left-color: var(--success);
+  background: linear-gradient(90deg, rgba(74,222,128,0.08), var(--bg-card));
+}
+
+.week-forecast.deload {
+  border-left-color: #ffc83c;
+  background: linear-gradient(90deg, rgba(255,200,60,0.08), var(--bg-card));
+}
+
+.forecast-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.forecast-content { flex: 1; min-width: 200px; }
+
+.forecast-title {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+
+.forecast-text {
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+.forecast-stats {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-dim);
+  background: var(--bg-elevated);
+  padding: 4px 8px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.warn-badge {
+  position: absolute;
+  bottom: 6px;
+  left: 8px;
+  right: 8px;
+  background: rgba(255,107,53,0.15);
+  border: 1px solid rgba(255,107,53,0.3);
+  color: var(--warning);
+  font-size: 9px;
+  font-family: 'JetBrains Mono', monospace;
+  padding: 3px 6px;
+  border-radius: 3px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.adaptive-picker {
+  background: rgba(139,92,246,0.05);
+  border: 1px solid rgba(139,92,246,0.2);
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.adaptive-picker h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #b591ff;
+  margin-bottom: 10px;
+}
+
+.adaptive-options {
+  display: grid;
+  gap: 6px;
+}
+
+.adaptive-opt {
+  background: var(--bg);
+  border: 1px solid var(--border-bright);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.adaptive-opt:hover {
+  border-color: #b591ff;
+}
+
+.adaptive-opt.active {
+  background: rgba(139,92,246,0.15);
+  border-color: #b591ff;
+  color: #b591ff;
+}
+
+.adaptive-opt-dur {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-dim);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.adaptive-opt.active .adaptive-opt-dur { color: #b591ff; opacity: 0.7; }
+
+footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+footer .danger-btn {
+  background: none;
+  border: 1px solid var(--border-bright);
+  color: var(--text-faint);
+  font-family: inherit;
+  font-size: 10px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+footer .danger-btn:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="title-row">
+      <div>
+        <div class="title">HYROX <span class="accent">12W</span></div>
+        <div class="subtitle">Doubles sub-60 · 10K sub-43 · Adaptive 6 sessions/wk</div>
+      </div>
+      <div class="streak" id="streakDisplay">🔥 <span id="streakNum">0</span> day streak</div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="calendar">Calendar</button>
+    <button class="tab" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="tests">Tests</button>
+    <button class="tab" data-tab="plan">Plan</button>
+  </nav>
+
+  <!-- ============ CALENDAR TAB (DEFAULT) ============ -->
+  <div class="tab-content active" id="tab-calendar">
+    <div class="week-forecast" id="weekForecast" style="display:none;"></div>
+    <div class="week-nav">
+      <div class="week-nav-info">
+        <div class="week-num" id="weekNum">Week 1 of 12</div>
+        <div class="week-title" id="weekTitle">Loading...</div>
+        <span class="week-phase" id="weekPhase"></span>
+        <div class="week-progress-bar"><div class="week-progress-fill" id="weekProgress"></div></div>
+      </div>
+      <div class="week-nav-buttons">
+        <button class="btn" id="prevWeek">←</button>
+        <button class="btn btn-primary" id="todayBtn">Today</button>
+        <button class="btn" id="nextWeek">→</button>
+      </div>
+    </div>
+    <div class="days-grid" id="daysGrid"></div>
+  </div>
+
+  <!-- ============ DASHBOARD TAB ============ -->
+  <div class="tab-content" id="tab-dashboard">
+
+    <section class="section">
+      <h2 class="section-title">Live Stats</h2>
+      <div class="dash-grid">
+        <div class="stat-card">
+          <div class="stat-label">Sessions Done</div>
+          <div class="stat-value"><span id="dashSessions">0</span><span class="unit">/70</span></div>
+          <div class="stat-meta" id="dashSessionsPct">0% complete</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">This Week</div>
+          <div class="stat-value"><span id="dashThisWeek">0</span><span class="unit">/6</span></div>
+          <div class="stat-meta" id="dashThisWeekStatus">Week 1</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Run</div>
+          <div class="stat-value"><span id="dashKm">0</span><span class="unit">km</span></div>
+          <div class="stat-meta">Logged distance</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Avg RPE</div>
+          <div class="stat-value"><span id="dashRPE">—</span><span class="unit">/10</span></div>
+          <div class="stat-trend" id="dashRPETrend"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">12-Week Heatmap</h2>
+      <div class="card">
+        <div class="weeks-heatmap" id="weeksHeatmap"></div>
+        <div style="display:flex; gap:14px; margin-top:12px; font-size:10px; color:var(--text-dim); font-family:'JetBrains Mono',monospace; flex-wrap:wrap;">
+          <span><span style="display:inline-block; width:9px; height:9px; background:var(--bg-elevated); border-radius:2px; vertical-align:middle;"></span> 0</span>
+          <span><span style="display:inline-block; width:9px; height:9px; background:rgba(212,255,0,0.2); border-radius:2px; vertical-align:middle;"></span> Partial</span>
+          <span><span style="display:inline-block; width:9px; height:9px; background:var(--accent); border-radius:2px; vertical-align:middle;"></span> Full week</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">RPE Trend (Last 14 Sessions)</h2>
+      <div class="card">
+        <div class="rpe-chart" id="rpeChart"></div>
+        <div style="font-size:11px; color:var(--text-dim); margin-top:8px; font-family:'JetBrains Mono',monospace;">
+          Scale: 1 (easy) → 10 (max effort) · Trending up = pushing harder · Trending down = recovery good
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Recent Sessions</h2>
+      <div class="card">
+        <div class="recent-sessions" id="recentSessions">
+          <div class="empty-state">No sessions logged yet. Start with Monday's strength session 💪</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ TESTS TAB ============ -->
+  <div class="tab-content" id="tab-tests">
+    <div class="card" style="margin-bottom:20px;">
+      <div style="font-size:13px; color:var(--text-dim); line-height:1.6;">
+        Five benchmark tests, each repeated 3× across the cycle. Same protocol every time — that's how you see real progress.
+        Each test slot opens when its week arrives.
+      </div>
+    </div>
+    <div id="testsContainer"></div>
+  </div>
+
+  <!-- ============ PLAN TAB ============ -->
+  <div class="tab-content" id="tab-plan">
+
+    <section class="section">
+      <h2 class="section-title">Strategy</h2>
+      <div class="card" style="font-size:14px; line-height:1.6;">
+        Race data shows you are <strong>station-strong, run-weak</strong>. Bordeaux Doubles 1:03:18 with runs at 4:21/km — sub-60 needs 4:00/km. The plan drops your run pace by ~20 sec/km via aerobic base + threshold work, while keeping stations sharp through <strong>2 Hyrox sessions per week</strong> (Tue + Fri group). Wednesday adapts to Tuesday load.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">3 Phases</h2>
+      <div class="phases-compact">
+        <div class="phase-row">
+          <div class="phase-num">01</div>
+          <div><div class="phase-name">Base · W1–4</div><div class="phase-desc">Aerobic base, cadence 160→170, shin-proofing. No race pace.</div></div>
+          <div class="meta-pill">~18 km/wk</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num">02</div>
+          <div><div class="phase-name">Build · W5–8</div><div class="phase-desc">Threshold work, first Hyrox sims, 10K test W8.</div></div>
+          <div class="meta-pill">~28 km/wk</div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num">03</div>
+          <div><div class="phase-name">Sharpen · W9–12</div><div class="phase-desc">VO2max, compromised running, full Hyrox sim W11, race W12.</div></div>
+          <div class="meta-pill">6 sessions</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Weekly Template</h2>
+      <div class="card">
+        <table class="zones-table">
+          <tbody>
+            <tr><td><strong>Mon</strong></td><td>💪 Strength + 15min chest/arms finisher</td></tr>
+            <tr><td><strong>Tue</strong></td><td style="color:var(--accent)"><strong>🔥 Hyrox group #1</strong></td></tr>
+            <tr><td><strong>Wed</strong></td><td>🔄 Adaptive: easy run · bike Z2 · stairs Z2</td></tr>
+            <tr><td><strong>Thu</strong></td><td>🏃 Quality run (threshold/VO2)</td></tr>
+            <tr><td><strong>Fri 19:30</strong></td><td style="color:var(--accent)"><strong>🔥 Hyrox group #2</strong></td></tr>
+            <tr><td><strong>Sat</strong></td><td style="color:var(--success)">🧘 Active rest + 15min abs/core</td></tr>
+            <tr><td><strong>Sun</strong></td><td>🏃 Long run or Hyrox sim</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:14px; padding:12px; background:rgba(139,92,246,0.05); border-left:3px solid #8b5cf6; border-radius:4px; font-size:12px; line-height:1.5;">
+          <strong>Adaptive logic:</strong> Wed adapts to Tue Hyrox load. If RPE ≥ 9 on Tue or Fri, Wednesday auto-warns. Deload weeks (W4 + W8) drop to 5 sessions — one Hyrox skipped for recovery.
+        </div>
+        <div style="margin-top:10px; padding:12px; background:rgba(74,222,128,0.05); border-left:3px solid var(--success); border-radius:4px; font-size:12px; line-height:1.5;">
+          <strong>Muscle add-ons (Hyrox is priority — these are bonus):</strong> Chest/arms finisher after Monday strength when fresh. Abs/core circuit Saturday — doesn't impact running legs. Both skipped during deload &amp; race weeks.
+        <br><br><strong>Wrist-safe protocol:</strong> All pressing uses DB neutral grip (no barbell bench, no dips). Triceps via cable pushdowns. Push-ups replaced with DB floor press. Burpees kept (fingertip technique avoids 90° wrist). Wrist wraps recommended for heavier days.
+        </div>
+        <div style="margin-top:10px; padding:12px; background:rgba(212,255,0,0.05); border-left:3px solid var(--accent); border-radius:4px; font-size:12px; line-height:1.5;">
+          <strong>Week Forecast (auto):</strong> Each new week analyzes the previous week's RPE and adjusts. Heavy week → next week leans easier. Light week → next week pushes more. Shown at top of Calendar tab.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">HR Zones</h2>
+      <div class="card">
+        <table class="zones-table">
+          <thead><tr><th>Zone</th><th>HR (bpm)</th><th>Pace</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Z1</strong></td><td>120–134</td><td>5:50–6:20</td><td>Warm-up</td></tr>
+            <tr><td><strong>Z2</strong></td><td><strong>134–148</strong></td><td>5:30–5:50</td><td><strong>Easy + long (80% of volume)</strong></td></tr>
+            <tr><td><strong>Z3</strong></td><td>148–162</td><td>4:45–5:00</td><td>Tempo</td></tr>
+            <tr><td><strong>Z4</strong></td><td>162–176</td><td>4:18–4:25</td><td>Threshold, 10K</td></tr>
+            <tr><td><strong>Z5</strong></td><td>176–190</td><td>3:55–4:10</td><td>VO2max</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">3 Rules</h2>
+      <ul class="rules-list">
+        <li><span class="rule-num">01</span><span><strong>Easy = easy.</strong> HR cap 148 on all easy/long runs. Slower than ego wants.</span></li>
+        <li><span class="rule-num">02</span><span><strong>Calf eccentrics + tibialis raises daily</strong> (5 min). Even rest days.</span></li>
+        <li><span class="rule-num">03</span><span><strong>Max +10% volume/week.</strong> Deload every 4th week. Math, not willpower.</span></li>
+      </ul>
+    </section>
+
+  </div>
+
+  <footer>
+    Built May 24, 2026 · Progress saved in your browser
+    <br>
+    <button class="danger-btn" onclick="resetAllData()">Reset all data</button>
+  </footer>
+
+</div>
+
+<!-- DAY MODAL -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- TEST MODAL -->
+<div class="modal-backdrop" id="testModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="testModalTitle"></div>
+      <button class="modal-close" onclick="closeTestModal()">×</button>
+    </div>
+    <div class="modal-body" id="testModalBody"></div>
+  </div>
+</div>
+
+<script>
+// ============ CONSTANTS ============
+const PLAN_START = new Date('2026-05-25T00:00:00');
+const dayNames = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+function getWeekPhase(wk) {
+  if ([4,8].includes(wk)) return { tag: 'phase-tag-deload', name: 'DELOAD' };
+  if (wk === 12) return { tag: 'phase-tag-race', name: 'RACE WEEK' };
+  if (wk <= 4) return { tag: 'phase-tag-1', name: 'Phase 1 · Base' };
+  if (wk <= 8) return { tag: 'phase-tag-2', name: 'Phase 2 · Build' };
+  return { tag: 'phase-tag-3', name: 'Phase 3 · Sharpen' };
+}
+
+// ============ PLAN — 6 sessions/week, Sun long run, hypertrophy add-ons ============
+const PLAN = {
+  1: { name: "Easing In",
+    days: [
+      { type:'strength', title:'Strength A + Upper finisher',
+        steps:['Back squat 3×8','RDL 3×8','Walking lunge 3×10/leg','Pull-up or row 3×8','Plank 3×45s','Calf eccentrics 3×15 + tibialis 3×20','—— UPPER FINISHER (15 min) ——','DB bench press 3×8 (neutral grip)','Cable tricep pushdowns 3×10','DB hammer curls 3×10'],
+        target:'Main lift RPE 7. Upper work moderate — no failure.', duration:'65 min' },
+      { type:'hyrox', title:'Hyrox group #1',
+        steps:['Follow coach session','Tag the session type when logging','Week 1: submaximal — RPE 7 max'],
+        target:'First Hyrox of cycle. Sample, don\'t survive.', duration:'60–75 min' },
+      { type:'adaptive', title:'Recovery — pick option',
+        options:[
+          { label:'Easy run 30 min (legs OK)', steps:['10 min warm-up','20 min easy Z2 (HR ≤148)','Cadence focus 164+'], duration:'30 min' },
+          { label:'Bike Z2 40 min (legs heavy)', steps:['Ergobike steady state','HR 130–145','Constant cadence ~85 rpm'], duration:'40 min' },
+          { label:'Stairs Z2 20 min (low impact)', steps:['Steady climbing','HR 130–145','Short steps, full extension'], duration:'20 min' }
+        ],
+        target:'Active recovery between two Hyrox sessions. Pick based on leg feel.', duration:'20–40 min' },
+      { type:'run', title:'Easy + 4 strides',
+        steps:['10 min easy warm-up','20 min easy Z2 (HR ≤148)','4×100m strides, walk recovery','5 min cool-down'],
+        target:'First quality stimulus — keep light in W1.', duration:'~40 min · 6 km' },
+      { type:'hyrox', title:'Hyrox group #2 (19:30)',
+        steps:['Follow coach session','Push slightly harder than Tuesday','Note hardest station'],
+        target:'Friday fixed session. RPE 7-8.', duration:'60–75 min' },
+      { type:'core', title:'Active rest + Abs/Core',
+        steps:['Walking, mobility (20 min)','Calf eccentrics + tibialis','—— ABS CIRCUIT (15 min) ——','Hanging leg raises 3×10','Pallof press 3×12/side','Hollow hold 3×30s','Russian twists weighted 3×20'],
+        target:'Recovery day with core work. Not impactful.', duration:'~35 min' },
+      { type:'run', title:'Long easy run',
+        steps:['45 min continuous','HR cap 148 — walk if needed','Cadence focus 164+'],
+        target:'Will feel slow (~6:00/km). Correct.', duration:'45 min · 7.5 km' },
+    ]},
+  2: { name: "Establishing Rhythm",
+    days: [
+      { type:'strength', title:'Strength A + Upper finisher',
+        steps:['Same as W1, +5% load if W1 felt RPE 7','Calf eccentrics + tibialis','—— UPPER FINISHER ——','DB bench 3×8 +2.5kg (neutral grip)','Cable tricep pushdowns 3×10','DB hammer curls 3×10'],
+        target:'Progressive overload on lifts. Upper steady.', duration:'65 min' },
+      { type:'hyrox', title:'Hyrox group #1',
+        steps:['Coach session','Tag type when logging','Push harder than W1'],
+        target:'Engage harder. Track hardest station.', duration:'60–75 min' },
+      { type:'adaptive', title:'Recovery — pick option',
+        options:[
+          { label:'Easy run 35 min', steps:['35 min easy Z2','Cadence focus 168+'], duration:'35 min · 6 km' },
+          { label:'Bike Z2 45 min', steps:['Ergobike steady','HR 130–145','Mix in 4×30s pickups in final 10 min'], duration:'45 min' },
+          { label:'Stairs Z2 25 min', steps:['Steady climbing','HR 130–145'], duration:'25 min' }
+        ],
+        target:'HR < 148 whichever option.', duration:'25–45 min' },
+      { type:'test', title:'🎯 TEST: 2K SkiErg + 1K Row',
+        steps:['Warm-up 10 min easy','2K SkiErg all-out — log time','5 min rest','1K Row all-out — log time','5 min cool-down'],
+        target:'Baseline benchmarks. Log in Tests tab.', duration:'~35 min' },
+      { type:'hyrox', title:'Hyrox group #2 (19:30)',
+        steps:['Push hard — second Hyrox of week','Track station times'],
+        target:'Build Hyrox intensity.', duration:'60–75 min' },
+      { type:'core', title:'Active rest + Abs/Core',
+        steps:['Walking, mobility (20 min)','—— ABS CIRCUIT ——','Hanging leg raises 3×10','Pallof press 3×12/side','Hollow hold 3×30s','Russian twists 3×20'],
+        target:'Core stays consistent week to week.', duration:'~35 min' },
+      { type:'run', title:'Long easy 55 min',
+        steps:['55 min continuous','HR strict ≤148','Same route as W1 if possible — compare HR'],
+        target:'Should feel slightly easier than W1 at same effort.', duration:'55 min · 9 km' },
+    ]},
+  3: { name: "First Quality",
+    days: [
+      { type:'strength', title:'Strength A + Upper finisher',
+        steps:['+5% load if W2 easy','Same exercises','Calf eccentrics + tibialis','—— UPPER FINISHER ——','Incline DB press 3×8 (neutral)','Cable rows or pull-ups 3×8','DB hammer curls 3×10 + cable tricep pushdowns 3×10'],
+        target:'Vary upper exercises every 3 weeks.', duration:'65 min' },
+      { type:'hyrox', title:'Hyrox group #1',
+        steps:['Coach session','Tag type when logging','Focus on transitions'],
+        target:'Build engagement.', duration:'60–75 min' },
+      { type:'adaptive', title:'Recovery — pick option',
+        options:[
+          { label:'Easy run 35 min', steps:['35 min easy Z2','HR ≤148'], duration:'35 min · 6 km' },
+          { label:'Bike Z2 45 min', steps:['Ergobike steady','HR 130–145'], duration:'45 min' },
+          { label:'Stairs Z2 25 min', steps:['Steady climbing','HR 130–145'], duration:'25 min' }
+        ],
+        target:'Adapt to leg feel after Tue Hyrox.', duration:'25–45 min' },
+      { type:'test', title:'🎯 TEST: Compromised Run (Row → Run)',
+        steps:['10 min warm-up','1K Row hard','Immediately 1K Run all-out — LOG','5 min easy','Repeat: 1K Row hard → 1K Run all-out — LOG','10 min cool-down'],
+        target:'Tests THE Hyrox skill. Log both 1K times.', duration:'~45 min' },
+      { type:'hyrox', title:'Hyrox group #2 (19:30)',
+        steps:['Harder than W2','Race-specific stress'],
+        target:'Build Hyrox volume.', duration:'60–75 min' },
+      { type:'core', title:'Active rest + Abs/Core',
+        steps:['Walking, mobility','—— ABS CIRCUIT ——','Hanging leg raises 3×12','Pallof press 3×12/side','Hollow hold 3×40s','Russian twists 3×20'],
+        target:'Progress reps slightly.', duration:'~35 min' },
+      { type:'run', title:'Long run 60 min',
+        steps:['60 min — first hour-long run!','HR strict ≤148','Fuel mid-run if needed'],
+        target:'Milestone: first 1-hour aerobic run.', duration:'60 min · 10 km' },
+    ]},
+  4: { name: "DELOAD + 5K Test (5 sessions only)",
+    days: [
+      { type:'strength', title:'Strength A light',
+        steps:['Drop to 2 sets each','RPE 6','SKIP upper finisher this week (deload)','Maintain calf work'],
+        target:'Save energy for tests.', duration:'35 min' },
+      { type:'test', title:'🎯 TEST: 5K Time Trial',
+        steps:['15 min warm-up + 4×30s pickups','5K all-out — even splits','10 min cool-down'],
+        target:'Goal: sub-21:00. Recalibrates ALL paces.', duration:'~45 min' },
+      { type:'rest', title:'Rest or easy bike',
+        steps:['Optional: 25 min bike Z1','No running, no Hyrox','Light mobility'],
+        target:'Let test soak in.', duration:'Optional 25 min' },
+      { type:'test', title:'🎯 TEST: 30:30 VO2 intervals',
+        steps:['15 min warm-up','10× (30s hard / 30s easy jog)','10 min cool-down'],
+        target:'VO2 indicator. Log distance covered.', duration:'~35 min' },
+      { type:'hyrox', title:'Hyrox group (light)',
+        steps:['RPE 7 max — deload week','Sustain volume, not intensity'],
+        target:'Don\'t hero this one. SKIP if needed.', duration:'60 min' },
+      { type:'rest', title:'Full rest',
+        steps:['Walking only','No abs this week — full deload','Mobility'],
+        target:'Body absorption.', duration:'Rest' },
+      { type:'run', title:'Easy long run 50 min',
+        steps:['50 min very easy Z2','HR strict ≤145 (extra easy)'],
+        target:'Aerobic flush. Log results in Tests tab.', duration:'50 min · 8 km' },
+    ]},
+  5: { name: "Threshold On",
+    days: [
+      { type:'strength', title:'Strength B (new) + Upper',
+        steps:['Back squat 4×5 (heavier)','Trap bar deadlift 4×5','Bulgarian split squat 3×8/leg','Hip thrust 3×10','Pull-up 3×6','Pallof press 3×10/side','Calf work','—— UPPER FINISHER ——','DB bench press 3×6 (neutral grip)','Cable tricep pushdowns 3×10','Hammer curls 3×10'],
+        target:'Strength focus. RPE 8 top sets.', duration:'70 min' },
+      { type:'hyrox', title:'Hyrox group #1',
+        steps:['Coach session','Push station efforts harder','Tag the type'],
+        target:'Build Hyrox intensity.', duration:'60–75 min' },
+      { type:'adaptive', title:'Recovery — pick option',
+        options:[
+          { label:'Easy run 35 min', steps:['35 min very easy','HR ≤145 (after Tue Hyrox)'], duration:'35 min · 6 km' },
+          { label:'Bike Z2 45 min', steps:['Ergobike steady','HR 130–145'], duration:'45 min' },
+          { label:'Stairs Z2 25 min', steps:['Steady climbing'], duration:'25 min' }
+        ],
+        target:'After Tue Hyrox — likely need easier option.', duration:'25–45 min' },
+      { type:'run', title:'Threshold 2×12 min',
+        steps:['15 min warm-up + 4×30s','12 min @ threshold (4:20–4:25)','3 min jog','12 min @ threshold','10 min cool-down'],
+        target:'THE key run session. Pace you could hold 1h.', duration:'~60 min · 11 km' },
+      { type:'hyrox', title:'Hyrox group #2 (19:30)',
+        steps:['Day after threshold — manage effort','RPE 7-8','Focus station technique'],
+        target:'⚠️ Don\'t blow this one — legs already loaded.', duration:'60–75 min' },
+      { type:'core', title:'Active rest + Abs/Core',
+        steps:['Walking, mobility','—— ABS CIRCUIT ——','Hanging leg raises 3×12','Cable woodchoppers 3×10/side','Hollow hold 3×40s','Plank variations 3×45s'],
+        target:'Add rotational core for Hyrox carries.', duration:'~35 min' },
+      { type:'run', title:'Long run 70 min',
+        steps:['70 min Z2','Last 10 min: cadence focus 170+'],
+        target:'Aerobic volume. HR ≤148.', duration:'70 min · 12 km' },
+    ]},
+  6: { name: "Specificity",
+    days: [
+      { type:'strength', title:'Strength B + Upper',
+        steps:['+2.5kg if W5 was RPE 7','Calf work','—— UPPER FINISHER ——','DB bench press 3×6 (neutral grip)','Cable tricep pushdowns 3×10','Hammer curls 3×10'],
+        target:'Progressive overload.', duration:'70 min' },
+      { type:'hyrox', title:'Hyrox group #1',
+        steps:['Coach session','Tag type','Track station times'],
+        target:'Compare to W5.', duration:'60–75 min' },
+      { type:'test', title:'🎯 TEST: 2K SkiErg + 1K Row (repeat)',
+        steps:['Warm-up 10 min','2K SkiErg all-out','5 min rest','1K Row all-out','5 min cool-down'],
+        target:'Compare to W2. Should be faster.', duration:'~35 min' },
+      { type:'run', title:'Threshold 3×10 min',
+        steps:['15 min warm-up','3 × 10 min @ threshold (4:20–4:25), 2 min jog rest','10 min cool-down'],
+        target:'More volume at threshold pace.', duration:'~65 min · 12 km' },
+      { type:'hyrox', title:'Hyrox group #2 (19:30)',
+        steps:['Day after threshold run','RPE 7-8 max'],
+        target:'⚠️ Stations should feel sharper than W5.', duration:'60–75 min' },
+      { type:'core', title:'Active rest + Abs/Core',
+        steps:['Mobility','—— ABS CIRCUIT ——','Same as W5','Add: 3×30s side plank each side'],
+        target:'Build core endurance.', duration:'~35 min' },
+      { type:'run', title:'Hyrox half-sim',
+        steps:['10 min warm-up','4 rounds: 1km run @ 4:30 + 1 station (SkiErg, sled push, BBJ, lunges)','10 min cool-down'],
+        target:'First proper compromised running.', duration:'~55 min · 7 km' },
+    ]},
+  7: { name: "Build Continues",
+    days: [
+      { type:'strength', title:'Strength B + Upper',
+        steps:['Maintain or +2.5kg','Calf work','—— UPPER FINISHER (vary) ——','Incline bench 3×8','Pull-ups 3×6 weighted','Tricep + bicep superset 3×10 each'],
+        target:'RPE 8. Vary upper movements.', duration:'70 min' },
+      { type:'hyrox', title:'Hyrox group #1',
+        steps:['Coach session','Tag type','Push harder'],
+        target:'Race-specific stress.', duration:'60–75 min' },
+      { type:'adaptive', title:'Recovery — pick option',
+        options:[
+          { label:'Easy run 40 min', steps:['40 min easy Z2','Cadence 170+'], duration:'40 min · 7 km' },
+          { label:'Bike Z2 50 min', steps:['Ergobike steady','HR 130–145'], duration:'50 min' },
+          { label:'Stairs Z2 25 min', steps:['Steady climbing'], duration:'25 min' }
+        ],
+        target:'HR ≤148.', duration:'25–50 min' },
+      { type:'test', title:'🎯 TEST: 5K Time Trial (repeat)',
+        steps:['15 min warm-up + pickups','5K all-out','10 min cool-down'],
+        target:'Compare to W4. Goal: 30+ sec faster.', duration:'~45 min' },
+      { type:'hyrox', title:'Hyrox group #2 (19:30)',
+        steps:['Day after 5K test — manage effort','RPE 7 max'],
+        target:'⚠️ Recovery priority over performance.', duration:'60 min' },
+      { type:'core', title:'Active rest + Abs/Core',
+        steps:['Mobility','—— ABS CIRCUIT ——','Cable woodchoppers 3×12/side','Hollow hold 3×45s','Hanging leg raises 3×12','Plank variations'],
+        target:'Build core for race demands.', duration:'~35 min' },
+      { type:'run', title:'Long run 80 min',
+        steps:['80 min Z2','Mid: 10 min @ marathon pace (~4:50)','Easy to finish'],
+        target:'Endurance with tempo block.', duration:'80 min · 14 km' },
+    ]},
+  8: { name: "DELOAD + 10K Test (5 sessions only)",
+    days: [
+      { type:'strength', title:'Strength B light',
+        steps:['2 sets each','Drop top set','SKIP upper finisher (deload)','Calf work'],
+        target:'Recover for 10K test.', duration:'40 min' },
+      { type:'rest', title:'Rest or easy bike',
+        steps:['Optional: 30 min easy bike Z1','Skip Tue Hyrox this week — deload'],
+        target:'Save legs for the test.', duration:'Rest' },
+      { type:'run', title:'Race primer',
+        steps:['10 min warm-up','3×1km @ 10K goal pace (4:18), 90s rest','10 min cool-down'],
+        target:'Tune legs for race pace.', duration:'~40 min · 7 km' },
+      { type:'run', title:'Easy + strides',
+        steps:['25 min easy','4×100m strides'],
+        target:'Sharp but fresh.', duration:'30 min · 5 km' },
+      { type:'hyrox', title:'Hyrox group (very light)',
+        steps:['IF racing Sun: skip or technique only','IF not racing: normal RPE 7'],
+        target:'Don\'t blow Sunday\'s test.', duration:'45–60 min' },
+      { type:'rest', title:'Full rest pre-test',
+        steps:['Hydration + carbs','Sleep 8h','Light mobility only — no abs'],
+        target:'Race prep.', duration:'Rest' },
+      { type:'test', title:'🎯 TEST: 10K Time Trial',
+        steps:['Cool morning ideal','15 min warm-up + pickups','10K: first 3K @ 4:22, settle 4:18, last 3K drop to 4:15','10 min cool-down'],
+        target:'Goal: sub-43:00.', duration:'~65 min' },
+    ]},
+  9: { name: "VO2 Block",
+    days: [
+      { type:'strength', title:'Strength B + Upper',
+        steps:['Full loads back if 10K went well','Calf work','—— UPPER FINISHER ——','DB bench press 3×6 (neutral grip)','Cable tricep pushdowns 3×10','Hammer curls 3×10'],
+        target:'RPE 8.', duration:'70 min' },
+      { type:'hyrox', title:'Hyrox group #1',
+        steps:['Coach session','Compare stations to W6','Tag type'],
+        target:'Should see improvements.', duration:'60–75 min' },
+      { type:'test', title:'🎯 TEST: 30:30 intervals (repeat)',
+        steps:['15 min warm-up','10× (30s hard / 30s easy)','10 min cool-down'],
+        target:'Compare to W4. More distance = better VO2.', duration:'~35 min' },
+      { type:'run', title:'VO2: 6×800m',
+        steps:['15 min warm-up + strides','6×800m @ ~3:25–3:30 (Z5)','90s jog recovery','10 min cool-down'],
+        target:'New stimulus. Uncomfortable = correct.', duration:'~60 min · 11 km' },
+      { type:'hyrox', title:'Hyrox group #2 (19:30)',
+        steps:['Day after VO2 — RPE 7 max','Focus on technique under fatigue'],
+        target:'⚠️ Recovery priority.', duration:'60 min' },
+      { type:'core', title:'Active rest + Abs/Core',
+        steps:['Mobility','—— ABS CIRCUIT ——','Heavy compounds: weighted hanging leg raises 3×10','Cable woodchoppers heavy 3×10/side','Plank 3×60s','Side plank 3×45s/side'],
+        target:'Race-specific core load.', duration:'~35 min' },
+      { type:'run', title:'Hyrox half-sim',
+        steps:['4 rounds: 1km @ 4:15 + station','Target: total sub-32 min'],
+        target:'Race-pace simulation.', duration:'~50 min · 4 km' },
+    ]},
+  10: { name: "Race-Specific",
+    days: [
+      { type:'strength', title:'Strength C (race-spec) + Upper light',
+        steps:['Weighted walking lunges 4×20 steps (20kg+)','Reverse sled drag 4×20m','Farmer carry heavy 4×30m','Sandbag shoulder 3×6/side','Wall ball 3×30','Calf work','—— UPPER (lighter) ——','DB floor press 3×12 (neutral grip)','Pull-ups 3×6','DB hammer curls 3×10'],
+        target:'Transition to race movements. Upper just maintains.', duration:'65 min' },
+      { type:'hyrox', title:'Hyrox group #1',
+        steps:['Push hard','Tag type','Partner practice if possible'],
+        target:'Race rehearsal mode.', duration:'60–75 min' },
+      { type:'test', title:'🎯 TEST: 2K SkiErg + 1K Row (final)',
+        steps:['Warm-up 10 min','2K SkiErg all-out','5 min rest','1K Row all-out','5 min cool-down'],
+        target:'Compare to W2 + W6. Show full progression.', duration:'~35 min' },
+      { type:'run', title:'Hyrox intervals',
+        steps:['15 min warm-up','8×400m @ 4:00/km + 30 wall balls between','10 min cool-down'],
+        target:'THE compromised running session.', duration:'~70 min · 7 km' },
+      { type:'hyrox', title:'Hyrox group #2 (19:30)',
+        steps:['Partner practice critical','Doubles-style splits'],
+        target:'Race rehearsal with partner.', duration:'75 min' },
+      { type:'core', title:'Active rest + Abs/Core',
+        steps:['Mobility','—— RACE-SPECIFIC ABS ——','Loaded carries 3×30m (heavy farmer)','Cable woodchoppers 3×10/side','Hanging leg raises 3×12','Hollow hold 3×45s'],
+        target:'Core that supports race carries.', duration:'~35 min' },
+      { type:'run', title:'Long progression',
+        steps:['75 min total','50 min easy Z2','20 min building Z2→Z3','5 min cool-down'],
+        target:'Negative split.', duration:'75 min · 13 km' },
+    ]},
+  11: { name: "Peak Hyrox Sim",
+    days: [
+      { type:'strength', title:'Strength C moderate (no upper)',
+        steps:['Drop volume — save energy for Sun sim','Walking lunges 3×20','Farmer carry 3×30m','Wall ball 2×30','Calf work','SKIP upper finisher this week'],
+        target:'Save energy for Sunday.', duration:'40 min' },
+      { type:'hyrox', title:'Hyrox group #1',
+        steps:['Coach session','Sub-maximal — RPE 7','Focus technique'],
+        target:'⚠️ Sim is Sunday — protect it.', duration:'60 min' },
+      { type:'test', title:'🎯 TEST: Compromised Run (repeat)',
+        steps:['10 min warm-up','1K Row → 1K Run all-out — LOG','5 min easy','1K Row → 1K Run all-out — LOG','10 min cool-down'],
+        target:'Compare to W3 baseline. THE Hyrox skill metric.', duration:'~45 min' },
+      { type:'run', title:'Final speed session',
+        steps:['15 min warm-up + 4×30s','5×1km @ 4:00–4:05/km, 2 min jog','10 min cool-down'],
+        target:'Sharpen goal pace.', duration:'~65 min · 11 km' },
+      { type:'hyrox', title:'Hyrox group (light)',
+        steps:['Sub-maximal only','Technique focus','Day before sim'],
+        target:'⚠️ Save legs for Sunday.', duration:'50 min' },
+      { type:'rest', title:'Full rest pre-sim',
+        steps:['Walking only','Hydration + carbs','Sleep priority','Light mobility, NO abs'],
+        target:'Race prep.', duration:'Rest' },
+      { type:'test', title:'🎯 TEST: FULL HYROX SIMULATION',
+        steps:['Full race rehearsal — solo or with partner','All 8 stations + 8×1km runs','Race-day fueling and mental routine'],
+        target:'Solo: sub-1:10. Doubles: sub-60. Dress rehearsal.', duration:'60–70 min' },
+    ]},
+  12: { name: "TAPER / RACE WEEK",
+    days: [
+      { type:'strength', title:'Strength minimal',
+        steps:['2 sets each at RPE 5','Body maintenance only','Calf eccentrics + tibialis','NO upper work — taper'],
+        target:'Open springs, don\'t fatigue.', duration:'25 min' },
+      { type:'run', title:'Sharpener',
+        steps:['10 min easy','4×400m @ 4:00/km','90s rest','10 min cool-down'],
+        target:'Feel race pace. Should feel snappy.', duration:'~30 min · 4 km' },
+      { type:'rest', title:'Rest or easy bike',
+        steps:['Optional: 20 min bike Z1','Skip mid-week Hyrox — taper'],
+        target:'Recover.', duration:'Optional 20 min' },
+      { type:'run', title:'Easy + strides',
+        steps:['20 min easy','4×100m strides'],
+        target:'Blood flowing.', duration:'25 min · 4 km' },
+      { type:'run', title:'Shakeout',
+        steps:['15 min easy jog','3×30s pickups'],
+        target:'Test legs lightly.', duration:'15 min · 3 km' },
+      { type:'hyrox', title:'Station rehearsal (light)',
+        steps:['5 reps each station — NO fatigue','Mental visualization','Race kit prep','NO abs today'],
+        target:'Final rehearsal — NOT a workout.', duration:'20 min' },
+      { type:'race', title:'🏁 RACE DAY',
+        steps:['Warm-up: 10 min jog + dynamic + 4×30s + 5 wall balls','First 2 runs: 4:05. Mid: 4:00. Last 2: empty tank.','Pre-decide each station split with partner'],
+        target:'Hyrox Doubles Open sub-60:00 🎯', duration:'GO TIME' },
+    ]},
+};
+
+// ============ TESTS — repeatable benchmarks ============
+const TESTS = [
+  {
+    id: 'ski_row',
+    name: '2K SkiErg + 1K Row',
+    protocol: 'Warm-up 10 min easy → 2K SkiErg all-out → 5 min rest → 1K Row all-out → 5 min cool-down.',
+    weeks: [2, 6, 10],
+    fields: [
+      { key: 'ski', label: '2K SkiErg', placeholder: '7:30' },
+      { key: 'row', label: '1K Row', placeholder: '3:45' }
+    ]
+  },
+  {
+    id: 'compromised',
+    name: 'Compromised Run (Row → Run)',
+    protocol: 'Warm-up 10 min → 1K Row hard → 1K Run all-out (log) → 5 min easy → 1K Row → 1K Run all-out (log) → cool-down.',
+    weeks: [3, 11],
+    fields: [
+      { key: 'run1', label: 'Run 1 time', placeholder: '4:20' },
+      { key: 'run2', label: 'Run 2 time', placeholder: '4:25' }
+    ]
+  },
+  {
+    id: '5k',
+    name: '5K Time Trial',
+    protocol: '15 min warm-up + 4×30s pickups → 5K all-out, even splits → 10 min cool-down. Cool morning, flat course.',
+    weeks: [4, 7],
+    fields: [
+      { key: 'time', label: 'Total time', placeholder: '21:00' },
+      { key: 'pace', label: 'Avg pace', placeholder: '4:12' }
+    ]
+  },
+  {
+    id: '30_30',
+    name: '30:30 VO2 Intervals',
+    protocol: '15 min warm-up → 10× (30s hard / 30s easy jog) → 10 min cool-down. Track distance in the 10× block.',
+    weeks: [4, 9],
+    fields: [
+      { key: 'distance', label: 'Total distance (10×)', placeholder: '2.4 km' },
+      { key: 'feel', label: 'How hard (RPE)', placeholder: '8' }
+    ]
+  },
+  {
+    id: '10k',
+    name: '10K Time Trial',
+    protocol: '15 min warm-up + pickups → 10K negative split (first 3K easy, settle, last 3K push) → cool-down.',
+    weeks: [8],
+    fields: [
+      { key: 'time', label: 'Total time', placeholder: '43:00' },
+      { key: 'pace', label: 'Avg pace', placeholder: '4:18' }
+    ]
+  },
+  {
+    id: 'hyrox_full',
+    name: '🏁 Full Hyrox Simulation',
+    protocol: 'Full race rehearsal — 8 stations + 8×1km runs. Race-day fueling and mental routine.',
+    weeks: [11],
+    fields: [
+      { key: 'mode', label: 'Mode (solo/doubles)', placeholder: 'doubles' },
+      { key: 'time', label: 'Total time', placeholder: '1:00:00' },
+      { key: 'avg_run', label: 'Avg run pace', placeholder: '4:00' }
+    ]
+  },
+  {
+    id: 'race',
+    name: '🏁 RACE DAY',
+    protocol: 'Hyrox Doubles Open. Execute race plan.',
+    weeks: [12],
+    fields: [
+      { key: 'time', label: 'Finish time', placeholder: '59:30' },
+      { key: 'avg_run', label: 'Avg run pace', placeholder: '4:00' },
+      { key: 'felt', label: 'How it went', placeholder: 'Strong' }
+    ]
+  }
+];
+
+// ============ STATE ============
+let state = { currentWeek: 1, completions: {}, tests: {} };
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('hyroxPlan2');
+    if (saved) state = { ...state, ...JSON.parse(saved) };
+  } catch (e) { console.error(e); }
+}
+
+function saveState() {
+  try { localStorage.setItem('hyroxPlan2', JSON.stringify(state)); } catch (e) { console.error(e); }
+}
+
+function getCurrentWeekFromDate() {
+  const now = new Date();
+  const diff = now - PLAN_START;
+  const days = Math.floor(diff / 86400000);
+  return Math.max(1, Math.min(12, Math.floor(days / 7) + 1));
+}
+
+function getCurrentDayIndex() {
+  const now = new Date();
+  const diff = now - PLAN_START;
+  const days = Math.floor(diff / 86400000);
+  return days % 7;
+}
+
+function getWeekStartDate(weekNum) {
+  const d = new Date(PLAN_START);
+  d.setDate(d.getDate() + (weekNum - 1) * 7);
+  return d;
+}
+
+function formatDate(d) {
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
+function isToday(weekNum, dayIdx) {
+  return weekNum === getCurrentWeekFromDate() && dayIdx === getCurrentDayIndex();
+}
+
+// ============ TAB SWITCHING ============
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    if (tab.dataset.tab === 'dashboard') renderDashboard();
+    if (tab.dataset.tab === 'tests') renderTests();
+  });
+});
+
+// ============ CALENDAR ============
+// ============ WEEK FORECAST — auto-adjust based on last week's data ============
+function analyzeWeek(wk) {
+  // Returns stats for the given week: avg RPE, count of 'Off' feels, count of high RPE
+  const stats = { rpes: [], feels: [], sessionsDone: 0, total: 0 };
+  if (!PLAN[wk]) return stats;
+  PLAN[wk].days.forEach((d, i) => {
+    if (d.type !== 'rest') {
+      stats.total++;
+      const log = state.completions[`w${wk}d${i}`];
+      if (log?.done) {
+        stats.sessionsDone++;
+        if (log.rpe) stats.rpes.push(log.rpe);
+        if (log.feel) stats.feels.push(log.feel);
+      }
+    }
+  });
+  stats.avgRPE = stats.rpes.length ? stats.rpes.reduce((a,b)=>a+b,0)/stats.rpes.length : null;
+  stats.offCount = stats.feels.filter(f => f && f.includes('Off')).length;
+  stats.highRPE = stats.rpes.filter(r => r >= 9).length;
+  return stats;
+}
+
+function renderForecast(wk) {
+  const container = document.getElementById('weekForecast');
+  if (!container) return;
+
+  // Deload weeks always show deload message
+  const isDeload = [4, 8].includes(wk);
+  if (isDeload) {
+    container.className = 'week-forecast deload';
+    container.innerHTML = `
+      <div class="forecast-icon">🛡️</div>
+      <div class="forecast-content">
+        <div class="forecast-title">Deload Week</div>
+        <div class="forecast-text">Dropping to 5 sessions. Tests are the priority — no hero workouts. Body absorbs the work from the last 3 weeks.</div>
+      </div>
+    `;
+    container.style.display = 'flex';
+    return;
+  }
+
+  // Race week
+  if (wk === 12) {
+    container.className = 'week-forecast push';
+    container.innerHTML = `
+      <div class="forecast-icon">🏁</div>
+      <div class="forecast-content">
+        <div class="forecast-title">Race Week</div>
+        <div class="forecast-text">Volume drops 40%, intensity stays. Sleep, hydrate, carb up. Trust the work.</div>
+      </div>
+    `;
+    container.style.display = 'flex';
+    return;
+  }
+
+  // Week 1 — no previous data
+  if (wk === 1) {
+    container.className = 'week-forecast';
+    container.innerHTML = `
+      <div class="forecast-icon">🚀</div>
+      <div class="forecast-content">
+        <div class="forecast-title">Starting Week</div>
+        <div class="forecast-text">First week of cycle. Easy is EASY — HR cap 148. Calf eccentrics daily. Establish the rhythm.</div>
+      </div>
+    `;
+    container.style.display = 'flex';
+    return;
+  }
+
+  // Analyze previous week
+  const prev = analyzeWeek(wk - 1);
+
+  // No data from last week (didn't log) — neutral message
+  if (prev.rpes.length < 2) {
+    container.className = 'week-forecast';
+    container.innerHTML = `
+      <div class="forecast-icon">📊</div>
+      <div class="forecast-content">
+        <div class="forecast-title">No data from last week</div>
+        <div class="forecast-text">Log your sessions to get smart weekly adjustments. Following plan as written.</div>
+      </div>
+    `;
+    container.style.display = 'flex';
+    return;
+  }
+
+  // Decision logic
+  let mode, icon, title, text;
+  const statsText = `Last wk: avg RPE ${prev.avgRPE.toFixed(1)} · ${prev.sessionsDone}/${prev.total} done${prev.offCount ? ' · ' + prev.offCount + ' off-days' : ''}`;
+
+  if (prev.offCount >= 3) {
+    mode = 'easier';
+    icon = '🛌';
+    title = 'Mini-Deload Recommended';
+    text = `${prev.offCount} sessions felt off last week. Drop intensity 10–15% on quality runs. Consider Bike Z2 instead of run on Wednesday. Sleep priority.`;
+  } else if (prev.avgRPE >= 8.5 || prev.highRPE >= 2) {
+    mode = 'easier';
+    icon = '⚠️';
+    title = 'Easier Week — Recovery Priority';
+    text = `Last week was heavy (avg RPE ${prev.avgRPE.toFixed(1)}). Cut quality run intensity by 10%, lean toward Bike Z2 on Wed. Hyrox sessions sub-maximal.`;
+  } else if (prev.avgRPE <= 6.5 && prev.sessionsDone >= prev.total - 1) {
+    mode = 'push';
+    icon = '🔥';
+    title = 'Push Week — You Can Handle More';
+    text = `Last week felt light (avg RPE ${prev.avgRPE.toFixed(1)}) with consistent execution. Push the quality run a notch harder. Add 5% volume on long run.`;
+  } else {
+    mode = '';
+    icon = '✓';
+    title = 'On Track';
+    text = `Last week landed well. Follow plan as written. Trust the progression.`;
+  }
+
+  container.className = 'week-forecast' + (mode ? ' ' + mode : '');
+  container.innerHTML = `
+    <div class="forecast-icon">${icon}</div>
+    <div class="forecast-content">
+      <div class="forecast-title">${title}</div>
+      <div class="forecast-text">${text}</div>
+    </div>
+    <div class="forecast-stats">${statsText}</div>
+  `;
+  container.style.display = 'flex';
+}
+
+function renderCalendar() {
+  const wk = state.currentWeek;
+  const plan = PLAN[wk];
+  const phase = getWeekPhase(wk);
+  const weekStart = getWeekStartDate(wk);
+
+  document.getElementById('weekNum').textContent = `Week ${wk} of 12`;
+  document.getElementById('weekTitle').textContent = plan.name;
+  const phaseEl = document.getElementById('weekPhase');
+  phaseEl.textContent = phase.name;
+  phaseEl.className = 'week-phase ' + phase.tag;
+
+  renderForecast(wk);
+
+  let done = 0, total = 0;
+  plan.days.forEach((d, i) => {
+    if (d.type !== 'rest') {
+      total++;
+      if (state.completions[`w${wk}d${i}`]?.done) done++;
+    }
+  });
+  const pct = total > 0 ? (done / total * 100) : 0;
+  document.getElementById('weekProgress').style.width = pct + '%';
+
+  const grid = document.getElementById('daysGrid');
+  grid.innerHTML = '';
+  plan.days.forEach((day, idx) => {
+    const date = new Date(weekStart);
+    date.setDate(date.getDate() + idx);
+    const completed = state.completions[`w${wk}d${idx}`]?.done;
+    // Check if previous day was high-load (RPE 9+) and this is a follow-up
+    const prevKey = idx > 0 ? `w${wk}d${idx-1}` : null;
+    const prevLog = prevKey ? state.completions[prevKey] : null;
+    const showWarning = prevLog?.done && prevLog?.rpe >= 9 && day.type !== 'rest';
+
+    const card = document.createElement('div');
+    let cls = 'day-card';
+    if (day.type === 'rest') cls += ' rest';
+    if (day.type === 'race') cls += ' race';
+    if (day.type === 'hyrox') cls += ' hyrox-group';
+    if (day.type === 'adaptive') cls += ' adaptive-day';
+    if (day.type === 'core') cls += ' core-day';
+    if (completed) cls += ' completed';
+    if (isToday(wk, idx)) cls += ' today';
+
+    const typeLabel = day.type === 'hyrox' ? '🔥 Hyrox' :
+                      day.type === 'strength' ? '💪 Strength' :
+                      day.type === 'run' ? '🏃 Run' :
+                      day.type === 'adaptive' ? '🔄 Pick' :
+                      day.type === 'core' ? '🧘 Core' :
+                      day.type === 'test' ? '🎯 Test' :
+                      day.type === 'race' ? '🏁 Race' : '😴 Rest';
+
+    card.className = cls;
+    card.innerHTML = `
+      <div class="day-name">${dayNames[idx]}</div>
+      <div class="day-date">${formatDate(date)}</div>
+      <div class="day-tag">${typeLabel}</div>
+      <div class="day-title">${day.title}</div>
+      <div class="day-meta">${day.duration}</div>
+      ${showWarning ? '<div class="warn-badge">⚠️ Yesterday RPE ' + prevLog.rpe + ' — ease up</div>' : ''}
+    `;
+    card.addEventListener('click', () => openDayModal(wk, idx));
+    grid.appendChild(card);
+  });
+}
+
+// ============ DAY MODAL ============
+function openDayModal(weekNum, dayIdx) {
+  const day = PLAN[weekNum].days[dayIdx];
+  const key = `w${weekNum}d${dayIdx}`;
+  const log = state.completions[key] || {};
+  const weekStart = getWeekStartDate(weekNum);
+  const date = new Date(weekStart);
+  date.setDate(date.getDate() + dayIdx);
+
+  document.getElementById('modalTitle').textContent =
+    `${dayNames[dayIdx]} ${formatDate(date)} — ${day.title}`;
+
+  // Adaptive day: build option picker
+  let adaptiveOption = state.completions[key]?.adaptiveChoice;
+  let activeSteps = day.steps;
+  if (day.type === 'adaptive' && day.options) {
+    if (adaptiveOption == null) adaptiveOption = 0;
+    activeSteps = day.options[adaptiveOption].steps;
+  }
+
+  const stepsHtml = (activeSteps || []).map((s, i) =>
+    `<li><span class="step-num">${i + 1}</span><span>${s}</span></li>`).join('');
+
+  const isRest = day.type === 'rest';
+  const isStrength = day.type === 'strength';
+  const isRun = day.type === 'run' || day.type === 'hyrox' || day.type === 'test' || day.type === 'race';
+
+  // Build context-aware form
+  let formFields = '';
+  if (!isRest) {
+    if (isRun && day.type !== 'hyrox' && day.type !== 'strength') {
+      formFields = `
+        <div class="form-row">
+          <div class="form-field">
+            <label>Distance (km)</label>
+            <input type="number" step="0.1" id="logDistance" value="${log.distance || ''}" placeholder="0.0">
+          </div>
+          <div class="form-field">
+            <label>Duration (min)</label>
+            <input type="number" id="logDuration" value="${log.duration || ''}" placeholder="0">
+          </div>
+        </div>
+      `;
+    } else if (day.type === 'hyrox') {
+      formFields = `
+        <div class="form-field" style="margin-bottom:12px;">
+          <label>Duration (min) — optional</label>
+          <input type="number" id="logDuration" value="${log.duration || ''}" placeholder="60">
+        </div>
+      `;
+    }
+    // Strength = no distance, no duration — just feel
+  }
+
+  const formHtml = isRest ? '' : `
+    <div class="completion-form">
+      <h4>${log.done ? '✓ Logged' : 'Log session'}</h4>
+      ${formFields}
+      <!--HYROX_TAG_HERE-->
+      <div class="form-field" style="margin-bottom:12px;">
+        <label>RPE — How hard? (1=very easy, 10=max)</label>
+        <div class="rpe-buttons" id="rpeButtons">
+          ${[1,2,3,4,5,6,7,8,9,10].map(n =>
+            `<button class="rpe-btn ${log.rpe === n ? 'active' : ''}" data-rpe="${n}">${n}</button>`
+          ).join('')}
+        </div>
+      </div>
+      <div class="form-field" style="margin-bottom:12px;">
+        <label>How did it feel?</label>
+        <div class="feel-buttons" id="feelButtons">
+          ${['💪 Strong','👍 Solid','😐 Average','😩 Tough','🤕 Off'].map(f =>
+            `<button class="feel-btn ${log.feel === f ? 'active' : ''}" data-feel="${f}">${f}</button>`
+          ).join('')}
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Notes (optional)</label>
+        <textarea id="logNote" placeholder="Anything notable...">${log.note || ''}</textarea>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="saveCompletion(${weekNum}, ${dayIdx}, true)">${log.done ? 'Update' : '✓ Mark done'}</button>
+        ${log.done ? `<button class="btn" onclick="saveCompletion(${weekNum}, ${dayIdx}, false)">Undo</button>` : ''}
+      </div>
+    </div>
+  `;
+
+  // Build adaptive picker
+  let adaptivePickerHtml = '';
+  if (day.type === 'adaptive' && day.options) {
+    adaptivePickerHtml = `
+      <div class="adaptive-picker">
+        <h4>Pick your option based on leg feel</h4>
+        <div class="adaptive-options">
+          ${day.options.map((opt, i) => `
+            <button class="adaptive-opt ${adaptiveOption === i ? 'active' : ''}" data-opt="${i}">
+              ${opt.label}
+              <div class="adaptive-opt-dur">${opt.duration}</div>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // Hyrox type tagger
+  let hyroxTagHtml = '';
+  if (day.type === 'hyrox') {
+    const currentTag = state.completions[key]?.hyroxType;
+    hyroxTagHtml = `
+      <div class="form-field" style="margin-bottom:12px;">
+        <label>What was today's Hyrox? (helps track patterns)</label>
+        <div class="feel-buttons" id="hyroxTagButtons">
+          ${['🏃 Running-heavy','💪 Station-heavy','🔀 Mixed'].map(t =>
+            `<button class="feel-btn ${currentTag === t ? 'active' : ''}" data-hyrox="${t}">${t}</button>`
+          ).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  document.getElementById('modalBody').innerHTML = `
+    <div class="session-meta">
+      <span class="meta-pill">⏱️ ${day.duration}</span>
+    </div>
+    ${adaptivePickerHtml}
+    <div class="session-block">
+      <h4>Session</h4>
+      <ul class="session-steps">${stepsHtml}</ul>
+    </div>
+    ${day.target ? `<div class="session-block"><h4>Focus</h4><div class="target-box">${day.target}</div></div>` : ''}
+    ${formHtml.replace('<!--HYROX_TAG_HERE-->', hyroxTagHtml)}
+  `;
+
+  if (!isRest) {
+    window._tempRPE = log.rpe;
+    window._tempFeel = log.feel;
+    document.querySelectorAll('#rpeButtons .rpe-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#rpeButtons .rpe-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        window._tempRPE = parseInt(btn.dataset.rpe);
+      });
+    });
+    document.querySelectorAll('#feelButtons .feel-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#feelButtons .feel-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        window._tempFeel = btn.dataset.feel;
+      });
+    });
+
+    // Hyrox type buttons
+    window._tempHyroxType = state.completions[key]?.hyroxType;
+    document.querySelectorAll('#hyroxTagButtons .feel-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#hyroxTagButtons .feel-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        window._tempHyroxType = btn.dataset.hyrox;
+      });
+    });
+  }
+
+  // Adaptive option picker wiring (works even on rest days, hence outside !isRest)
+  window._tempAdaptiveOption = adaptiveOption;
+  document.querySelectorAll('.adaptive-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.adaptive-opt').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      window._tempAdaptiveOption = parseInt(btn.dataset.opt);
+      // Re-render the steps to show the chosen option's steps
+      const newSteps = day.options[window._tempAdaptiveOption].steps;
+      const stepsList = document.querySelector('.session-steps');
+      if (stepsList) {
+        stepsList.innerHTML = newSteps.map((s, i) =>
+          `<li><span class="step-num">${i + 1}</span><span>${s}</span></li>`).join('');
+      }
+      // Update duration pill
+      const durPill = document.querySelector('.meta-pill');
+      if (durPill) durPill.innerHTML = '⏱️ ' + day.options[window._tempAdaptiveOption].duration;
+    });
+  });
+
+  document.getElementById('modal').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+}
+
+function saveCompletion(weekNum, dayIdx, done) {
+  const key = `w${weekNum}d${dayIdx}`;
+  state.completions[key] = {
+    done,
+    distance: parseFloat(document.getElementById('logDistance')?.value) || null,
+    duration: parseInt(document.getElementById('logDuration')?.value) || null,
+    rpe: window._tempRPE || null,
+    feel: window._tempFeel || null,
+    hyroxType: window._tempHyroxType || null,
+    adaptiveChoice: window._tempAdaptiveOption ?? null,
+    note: document.getElementById('logNote')?.value || '',
+    timestamp: new Date().toISOString()
+  };
+  saveState();
+  closeModal();
+  renderCalendar();
+  updateStreak();
+}
+
+// ============ DASHBOARD ============
+function renderDashboard() {
+  let totalDone = 0, totalKm = 0, rpeSum = 0, rpeCount = 0;
+  let weeksByCount = {};
+  let thisWeekDone = 0;
+  const sortedCompletions = [];
+
+  Object.entries(state.completions).forEach(([key, data]) => {
+    if (data.done) {
+      totalDone++;
+      if (data.distance) totalKm += data.distance;
+      if (data.rpe) { rpeSum += data.rpe; rpeCount++; }
+      const wk = parseInt(key.match(/w(\d+)/)[1]);
+      const dy = parseInt(key.match(/d(\d+)/)[1]);
+      weeksByCount[wk] = (weeksByCount[wk] || 0) + 1;
+      if (wk === state.currentWeek) thisWeekDone++;
+      sortedCompletions.push({ wk, dy, key, ...data });
+    }
+  });
+
+  sortedCompletions.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+  document.getElementById('dashSessions').textContent = totalDone;
+  document.getElementById('dashSessionsPct').textContent = Math.round(totalDone / 70 * 100) + '% complete';
+  document.getElementById('dashThisWeek').textContent = thisWeekDone;
+  document.getElementById('dashThisWeekStatus').textContent = `Week ${state.currentWeek}`;
+  document.getElementById('dashKm').textContent = totalKm.toFixed(1);
+
+  const avgRPE = rpeCount > 0 ? (rpeSum / rpeCount) : null;
+  document.getElementById('dashRPE').textContent = avgRPE ? avgRPE.toFixed(1) : '—';
+
+  // RPE trend: compare last 5 vs previous 5
+  if (sortedCompletions.length >= 4) {
+    const recent5 = sortedCompletions.slice(0, 5).filter(s => s.rpe);
+    const prev5 = sortedCompletions.slice(5, 10).filter(s => s.rpe);
+    if (recent5.length && prev5.length) {
+      const recentAvg = recent5.reduce((a,b) => a + b.rpe, 0) / recent5.length;
+      const prevAvg = prev5.reduce((a,b) => a + b.rpe, 0) / prev5.length;
+      const diff = recentAvg - prevAvg;
+      const trendEl = document.getElementById('dashRPETrend');
+      if (Math.abs(diff) < 0.3) {
+        trendEl.textContent = '→ stable';
+        trendEl.className = 'stat-trend flat';
+      } else if (diff > 0) {
+        trendEl.textContent = `↑ ${diff.toFixed(1)} (pushing harder)`;
+        trendEl.className = 'stat-trend up';
+      } else {
+        trendEl.textContent = `↓ ${Math.abs(diff).toFixed(1)} (easier load)`;
+        trendEl.className = 'stat-trend down';
+      }
+    } else {
+      document.getElementById('dashRPETrend').textContent = '';
+    }
+  } else {
+    document.getElementById('dashRPETrend').textContent = '';
+  }
+
+  // Heatmap
+  const heatmap = document.getElementById('weeksHeatmap');
+  heatmap.innerHTML = '';
+  for (let w = 1; w <= 12; w++) {
+    const count = weeksByCount[w] || 0;
+    const cell = document.createElement('div');
+    let cls = 'week-cell';
+    if (count >= 5) cls += ' complete';
+    else if (count > 0) cls += ' partial';
+    if (w === state.currentWeek) cls += ' current';
+    cell.className = cls;
+    cell.textContent = 'W' + w;
+    cell.title = `Week ${w}: ${count} sessions logged`;
+    cell.addEventListener('click', () => {
+      state.currentWeek = w;
+      saveState();
+      document.querySelector('[data-tab="calendar"]').click();
+      renderCalendar();
+    });
+    heatmap.appendChild(cell);
+  }
+
+  // RPE chart (last 14 sessions chronologically)
+  const chart = document.getElementById('rpeChart');
+  const chronoSorted = sortedCompletions.slice().reverse().slice(-14);
+  chart.innerHTML = '';
+  const displayCount = 14;
+  for (let i = 0; i < displayCount; i++) {
+    const session = chronoSorted[i];
+    const bar = document.createElement('div');
+    bar.className = 'rpe-bar' + (session?.rpe ? ' has-data' : '');
+    const height = session?.rpe ? (session.rpe / 10 * 100) : 5;
+    bar.style.height = height + '%';
+    if (session?.rpe) bar.title = `RPE ${session.rpe} — W${session.wk} ${dayNames[session.dy]}`;
+    chart.appendChild(bar);
+  }
+
+  // Recent sessions
+  const recent = document.getElementById('recentSessions');
+  if (sortedCompletions.length === 0) {
+    recent.innerHTML = '<div class="empty-state">No sessions logged yet. Start with Monday\'s strength session 💪</div>';
+  } else {
+    recent.innerHTML = sortedCompletions.slice(0, 8).map(s => {
+      const day = PLAN[s.wk].days[s.dy];
+      const date = new Date(getWeekStartDate(s.wk));
+      date.setDate(date.getDate() + s.dy);
+      return `
+        <div class="recent-session">
+          <div class="recent-date">${formatDate(date)}</div>
+          <div class="recent-title">${day.title}${s.feel ? ' · ' + s.feel : ''}</div>
+          ${s.rpe ? `<div class="recent-rpe">RPE ${s.rpe}</div>` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+// ============ STREAK ============
+function updateStreak() {
+  // Count consecutive days (going backward from today) with at least one completion
+  let streak = 0;
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  for (let i = 0; i < 100; i++) {
+    const checkDate = new Date(today);
+    checkDate.setDate(checkDate.getDate() - i);
+    const diff = checkDate - PLAN_START;
+    const days = Math.floor(diff / 86400000);
+    if (days < 0) break;
+    const wk = Math.floor(days / 7) + 1;
+    const dy = days % 7;
+    if (wk > 12) continue;
+    const key = `w${wk}d${dy}`;
+    const completed = state.completions[key]?.done;
+    const day = PLAN[wk]?.days[dy];
+    if (completed) {
+      streak++;
+    } else if (day?.type === 'rest') {
+      // Rest days don't break streak
+      continue;
+    } else if (i === 0) {
+      // Today not yet logged — don't break, just continue
+      continue;
+    } else {
+      break;
+    }
+  }
+  document.getElementById('streakNum').textContent = streak;
+}
+
+// ============ TESTS ============
+function renderTests() {
+  const container = document.getElementById('testsContainer');
+  container.innerHTML = TESTS.map(test => {
+    const results = state.tests[test.id] || {};
+
+    const slotsHtml = test.weeks.map((wk, idx) => {
+      const slotKey = `w${wk}`;
+      const data = results[slotKey] || {};
+      const hasData = test.fields.some(f => data[f.key]);
+      const isLocked = wk > state.currentWeek;
+
+      // Compute delta vs previous slot
+      let deltaHtml = '';
+      if (hasData && idx > 0) {
+        const prevSlot = results[`w${test.weeks[idx - 1]}`];
+        if (prevSlot && test.fields[0]) {
+          const currentVal = data[test.fields[0].key];
+          const prevVal = prevSlot[test.fields[0].key];
+          if (currentVal && prevVal) {
+            const delta = compareTime(currentVal, prevVal);
+            if (delta !== null) {
+              const cls = delta < 0 ? 'delta-better' : delta > 0 ? 'delta-worse' : 'delta-same';
+              const sign = delta < 0 ? '−' : delta > 0 ? '+' : '';
+              const absVal = Math.abs(delta);
+              const seconds = Math.floor(absVal);
+              const fmtDelta = seconds > 60 ? `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}` : `${seconds}s`;
+              deltaHtml = `<div class="test-result-delta ${cls}">${sign}${fmtDelta} vs W${test.weeks[idx - 1]}</div>`;
+            }
+          }
+        }
+      }
+
+      const valueHtml = hasData
+        ? test.fields.map(f => data[f.key] ? `<div style="font-size:13px; line-height:1.3;"><strong>${data[f.key]}</strong> <span style="color:var(--text-dim); font-size:10px;">${f.label}</span></div>`: '').filter(Boolean).join('')
+        : '<div class="test-result-value empty">—</div>';
+
+      return `
+        <div class="test-result-slot ${isLocked ? 'locked' : ''}">
+          <div class="test-result-week">Week ${wk}</div>
+          ${valueHtml}
+          ${deltaHtml}
+          ${!isLocked ? `<button class="test-input-btn" onclick="openTestModal('${test.id}', ${wk})">${hasData ? 'Edit' : '+ Log result'}</button>` : '<div style="font-size:10px; color:var(--text-faint); margin-top:6px; text-align:center;">Unlocks W' + wk + '</div>'}
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="test-card">
+        <div class="test-header">
+          <div>
+            <div class="test-name">${test.name}</div>
+            <div class="test-protocol">${test.protocol}</div>
+          </div>
+          <div class="test-weeks">${test.weeks.map(w => 'W' + w).join(' · ')}</div>
+        </div>
+        <div class="test-results-grid">${slotsHtml}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function compareTime(current, previous) {
+  // Try parsing as m:ss or numeric
+  const parseTime = (s) => {
+    s = String(s).trim();
+    if (s.includes(':')) {
+      const parts = s.split(':').map(Number);
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+    }
+    const n = parseFloat(s);
+    return isNaN(n) ? null : n;
+  };
+  const c = parseTime(current);
+  const p = parseTime(previous);
+  if (c === null || p === null) return null;
+  return c - p; // negative = faster (better)
+}
+
+function openTestModal(testId, week) {
+  const test = TESTS.find(t => t.id === testId);
+  const slotKey = `w${week}`;
+  const data = (state.tests[testId] || {})[slotKey] || {};
+
+  document.getElementById('testModalTitle').textContent = `${test.name} — Week ${week}`;
+
+  const fieldsHtml = test.fields.map(f => `
+    <div class="form-field" style="margin-bottom:12px;">
+      <label>${f.label}</label>
+      <input type="text" id="test_${f.key}" value="${data[f.key] || ''}" placeholder="${f.placeholder}">
+    </div>
+  `).join('');
+
+  document.getElementById('testModalBody').innerHTML = `
+    <div class="target-box" style="margin-bottom:16px;">${test.protocol}</div>
+    ${fieldsHtml}
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="saveTest('${testId}', ${week})">Save result</button>
+      <button class="btn" onclick="closeTestModal()">Cancel</button>
+    </div>
+  `;
+
+  document.getElementById('testModal').classList.add('active');
+}
+
+function closeTestModal() {
+  document.getElementById('testModal').classList.remove('active');
+}
+
+function saveTest(testId, week) {
+  const test = TESTS.find(t => t.id === testId);
+  const slotKey = `w${week}`;
+  if (!state.tests[testId]) state.tests[testId] = {};
+  if (!state.tests[testId][slotKey]) state.tests[testId][slotKey] = {};
+  test.fields.forEach(f => {
+    state.tests[testId][slotKey][f.key] = document.getElementById(`test_${f.key}`).value;
+  });
+  state.tests[testId][slotKey].date = new Date().toISOString();
+  saveState();
+  closeTestModal();
+  renderTests();
+}
+
+// ============ NAV ============
+document.getElementById('prevWeek').addEventListener('click', () => {
+  if (state.currentWeek > 1) { state.currentWeek--; saveState(); renderCalendar(); }
+});
+document.getElementById('nextWeek').addEventListener('click', () => {
+  if (state.currentWeek < 12) { state.currentWeek++; saveState(); renderCalendar(); }
+});
+document.getElementById('todayBtn').addEventListener('click', () => {
+  state.currentWeek = getCurrentWeekFromDate();
+  saveState();
+  renderCalendar();
+});
+
+document.getElementById('modal').addEventListener('click', (e) => {
+  if (e.target.id === 'modal') closeModal();
+});
+document.getElementById('testModal').addEventListener('click', (e) => {
+  if (e.target.id === 'testModal') closeTestModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { closeModal(); closeTestModal(); }
+  if (document.getElementById('tab-calendar').classList.contains('active')) {
+    if (e.key === 'ArrowLeft' && state.currentWeek > 1) {
+      state.currentWeek--; saveState(); renderCalendar();
+    }
+    if (e.key === 'ArrowRight' && state.currentWeek < 12) {
+      state.currentWeek++; saveState(); renderCalendar();
+    }
+  }
+});
+
+function resetAllData() {
+  if (confirm('Reset ALL training data? Cannot be undone.')) {
+    localStorage.removeItem('hyroxPlan2');
+    location.reload();
+  }
+}
+
+// ============ INIT ============
+loadState();
+const todayWeek = getCurrentWeekFromDate();
+// On first load, jump to current week
+if (Object.keys(state.completions).length === 0) {
+  state.currentWeek = todayWeek;
+}
+renderCalendar();
+updateStreak();
+</script>
+</body>
+</html>
